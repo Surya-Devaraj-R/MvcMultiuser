@@ -1,0 +1,67 @@
+﻿@model MvcMultiuser.Models.AdminInsert
+@{
+    ViewBag.Title = "InsertAdmin_PageLoad";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<h2>Admin User Registration Page</h2>
+
+<div>
+    @using (Html.BeginForm("InsertAdmin_Click", "Admin", FormMethod.Post))
+    {
+        <div>
+            Admin Name:
+        </div>
+        <div>
+            @Html.TextBoxFor(m => m.name)
+            @Html.ValidationMessageFor(m => m.name)
+        </div>
+        <div>
+            Admin Address:
+        </div>
+        <div>
+            @Html.TextAreaFor(m => m.address)
+            @Html.ValidationMessageFor(m => m.address)
+        </div>
+        <div>
+            Phone Number:
+        </div>
+        <div>
+            @Html.TextBoxFor(m => m.phone)
+            @Html.ValidationMessageFor(m => m.phone)
+        </div>
+        <div>
+            Email:
+        </div>
+        <div>
+            @Html.TextBoxFor(m => m.email)
+            @Html.ValidationMessageFor(m => m.email)
+        </div>
+        <div>
+            Admin UserName:
+        </div>
+        <div>
+            @Html.TextBoxFor(m => m.username)
+            @Html.ValidationMessageFor(m => m.username)
+        </div>
+        <div>
+            Password:
+        </div>
+        <div>
+            @Html.PasswordFor(m => m.password)
+            @Html.ValidationMessageFor(m => m.password)
+        </div>
+        <div>
+            Re Password:
+        </div>
+        <div>
+            @Html.PasswordFor(m => m.cpassword)
+            @Html.ValidationMessageFor(m => m.cpassword)
+        </div>
+        <div></div>
+        <div>
+            <button type="submit" class="alert-success">Submit</button>
+            @Html.DisplayFor(m => m.msg)
+        </div>
+    }
+</div>

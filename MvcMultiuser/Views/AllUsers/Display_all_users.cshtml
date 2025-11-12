@@ -1,0 +1,38 @@
+﻿@model IEnumerable<MvcMultiuser.Models.UserReg>
+@{
+    ViewBag.Title = "Display All Users";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<h2 class="mb-4">User List</h2>
+<div class="container">
+
+    <table class="table table-bordered table-hover">
+        <thead class="thead-dark">
+            <tr>
+                <th>ID</th>
+                <th>Name</th>
+                <th>Age</th>
+                <th>Address</th>
+                <th>Email</th>
+                <th>Photo</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var user in ViewBag.userdata)
+            {
+            <tr>
+                <td>@user.id</td>
+                <td>@user.Name</td>
+                <td>@user.Age</td>
+                <td>@user.Address</td>
+                <td>@user.Email</td>
+                <td>
+                    <img src="@Url.Content(user.Photo)" alt="Image Not Found" height="80" width="80" class="img-thumbnail" />
+                </td>
+                
+            </tr>
+            }
+        </tbody>
+    </table>
+</div>

@@ -1,0 +1,35 @@
+﻿@model MvcMultiuser.Models.LoginCls
+@{
+    ViewBag.Title = "Login_pageload";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+
+<h2>Login</h2>
+<div>
+    @using (Html.BeginForm("Login_Click", "Login", FormMethod.Post, new { enctype = "multipart/form-data" }))
+    {
+        <div>
+            Username :
+        </div>
+        <div>
+            @Html.TextBoxFor(m => m.uname)
+            @Html.ValidationMessageFor(m => m.uname)
+        </div>
+        <div>
+            Password :
+        </div>
+        <div>
+            @Html.PasswordFor(m => m.password)
+            @Html.ValidationMessageFor(m => m.password)
+        </div>
+        <div>
+            <button type="submit" class="btn btn-success">Submit</button>
+            @Html.DisplayFor(m => m.msg)
+        </div>
+        <div>
+            @Html.ActionLink("Admin Register", "InsertAdmin_PageLoad", "Admin")
+            @Html.ActionLink("User Register", "InsertUser", "User")
+        </div>
+    }
+</div>

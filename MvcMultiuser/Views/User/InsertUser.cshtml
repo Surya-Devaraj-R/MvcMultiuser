@@ -1,0 +1,57 @@
+﻿@model  MvcMultiuser.Models.UserCls
+@{
+    ViewBag.Title = "InsertUser";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<h2>User Register</h2>
+
+<div>
+    @using (Html.BeginForm("InsertUser_click", "User", FormMethod.Post, new { enctype = "multipart/form-data" }))
+    {
+        <div>Name</div>
+    <div>
+        @Html.TextBoxFor(m => m.name)
+        @Html.ValidationMessageFor(m => m.name)
+    </div>
+    <div>Age</div>
+    <div>
+        @Html.TextBoxFor(m => m.age)
+        @Html.ValidationMessageFor(m => m.age)
+    </div>
+    <div>Address</div>
+    <div>
+        @Html.TextBoxFor(m => m.address)
+        @Html.ValidationMessageFor(m => m.address)
+    </div>
+    <div>Email</div>
+    <div>
+        @Html.TextBoxFor(m => m.email)
+        @Html.ValidationMessageFor(m => m.email)
+    </div>
+    <div>Photo</div>
+    <div>
+        <input type="file" name="file" class="form-control-file" />
+        @Html.ValidationMessageFor(m => m.photo, "", new { @class = "text-danger" })
+    </div>
+    <div>
+        Password:
+    </div>
+    <div>
+        @Html.PasswordFor(m => m.password)
+        @Html.ValidationMessageFor(m => m.password)
+    </div>
+    <div>
+        Re Password:
+    </div>
+    <div>
+        @Html.PasswordFor(m => m.upassword)
+        @Html.ValidationMessageFor(m => m.upassword)
+    </div>
+    <div></div>
+    <div>
+        <button type="submit" class="alert-success">Submit</button>
+        @Html.DisplayFor(m => m.msg)
+    </div>
+    }
+</div>
